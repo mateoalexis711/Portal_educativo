@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Portal Interactivo Escolar</title>
+<style>
+ body {
+   font-family: Arial, sans-serif;
+   margin: 0;
+   background: linear-gradient(135deg, #ff0099, #00d4ff);
+   color: #fff;
+ }
+ header {
+   background: rgba(0,0,0,0.4);
+   padding: 20px;
+   text-align: center;
+   font-size: 2rem;
+   font-weight: bold;
+   letter-spacing: 2px;
+ }
+ nav {
+   display: flex;
+   justify-content: center;
+   gap: 20px;
+   padding: 15px;
+   background: rgba(255,255,255,0.1);
+ }
+ nav a {
+   color: #fff;
+   font-weight: bold;
+   text-decoration: none;
+   padding: 10px 18px;
+   background: rgba(0,0,0,0.3);
+   border-radius: 10px;
+   transition: 0.3s;
+ }
+ nav a:hover {
+   background: rgba(255,255,255,0.3);
+ }
+ section {
+   padding: 40px;
+ }
+ .card {
+   background: rgba(255,255,255,0.2);
+   padding: 20px;
+   margin: 20px auto;
+   border-radius: 15px;
+   max-width: 700px;
+   box-shadow: 0 0 15px rgba(0,0,0,0.3);
+ }
+ button {
+   padding: 12px 20px;
+   border: none;
+   background: #00ffee;
+   color: #000;
+   font-weight: bold;
+   border-radius: 10px;
+   cursor: pointer;
+ }
+ button:hover {
+   background: #fff;
+ }
+ #quiz {
+   margin-top: 20px;
+ }
+ .hidden {
+   display: none;
+ }
+</style>
+</head>
+<body>
+
+<header>PORTAL INTERACTIVO ESCOLAR</header>
+
+<nav>
+ <a href="#inicio">Inicio</a>
+ <a href="#galeria">Galería</a>
+ <a href="#quiz-section">Mini Quiz</a>
+</nav>
+
+<section id="inicio">
+ <div class="card">
+   <h2>Bienvenidos</h2>
+   <p>Este sitio fue diseñado por estudiantes aplicando programación, diseño web y creatividad.</p>
+   <button onclick="saludo()">Haz clic para un mensaje especial</button>
+   <p id="mensaje"></p>
+ </div>
+</section>
+
+<section id="galeria">
+ <div class="card">
+   <h2>Galería Animada</h2>
+   <p>Pasa el cursor sobre las imágenes para ver el efecto.</p>
+   <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+     <img src="https://picsum.photos/200?random=1" style="border-radius: 10px; transition: 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">
+     <img src="https://picsum.photos/200?random=2" style="border-radius: 10px; transition: 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">
+     <img src="https://picsum.photos/200?random=3" style="border-radius: 10px; transition: 0.3s;" onmouseover="this.style.transform='scale(1.2)'" onmouseout="this.style.transform='scale(1)'">
+   </div>
+ </div>
+</section>
+
+<section id="quiz-section">
+ <div class="card">
+   <h2>Mini Quiz Interactivo</h2>
+   <button onclick="iniciarQuiz()">Comenzar</button>
+   <div id="quiz" class="hidden">
+     <p><strong>¿Qué lenguaje se usa para darle estilo a una página?</strong></p>
+     <button onclick="respuesta('correcta')">CSS</button>
+     <button onclick="respuesta('incorrecta')">HTML</button>
+     <button onclick="respuesta('incorrecta')">JavaScript</button>
+     <p id="resultado"></p>
+   </div>
+ </div>
+</section>
+
+<script>
+function saludo() {
+ document.getElementById("mensaje").innerHTML = "¡Gracias por visitar! Este proyecto demuestra tu creatividad digital ✨";
+}
+
+function iniciarQuiz() {
+ document.getElementById("quiz").classList.remove("hidden");
+}
+
+function respuesta(tipo) {
+ if (tipo === "correcta") {
+   document.getElementById("resultado").innerHTML = "✔ ¡Correcto! CSS se usa para el estilo.";
+ } else {
+   document.getElementById("resultado").innerHTML = "❌ Incorrecto. Intenta nuevamente.";
+ }
+}
+</script>
+
+</body>
+</html>
